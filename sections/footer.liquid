@@ -1,10 +1,35 @@
-<footer class="ef-footer" role="contentinfo" aria-label="{{ shop.name }} footer">
+<footer
+  class="ef-footer"
+  role="contentinfo"
+  aria-label="{{ shop.name }} footer"
+  style="
+    --ef-bg: {{ section.settings.background_color }};
+    --ef-text: {{ section.settings.text_color }};
+    --ef-heading: {{ section.settings.heading_color }};
+    --ef-border: {{ section.settings.border_color }};
+    --ef-link-hover: {{ section.settings.link_hover_color }};
+  "
+>
   <div class="ef-footer__inner">
     <div class="ef-footer__brand">
       <a class="ef-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
-        <span>Elanvi</span>
+        {%- if settings.logo != blank -%}
+          {{ settings.logo
+            | image_url: width: 320
+            | image_tag:
+              class: 'ef-footer__logo-image',
+              widths: '160, 240, 320',
+              sizes: '(max-width: 599px) 180px, 240px',
+              loading: 'lazy',
+              alt: shop.name
+          }}
+        {%- else -%}
+          <span>Elanvi</span>
+        {%- endif -%}
       </a>
-      <p class="ef-footer__tagline">Made for Skin That Has Lived</p>
+      {%- if section.settings.brand_tagline != blank -%}
+        <p class="ef-footer__tagline">{{ section.settings.brand_tagline }}</p>
+      {%- endif -%}
       <p class="ef-footer__tagline ef-footer__tagline--secondary">
         {{ section.settings.brand_description | default: 'Makeup & Cosmetics for Women 30+' }}
       </p>
@@ -17,13 +42,6 @@
           {%- for link in linklists[section.settings.support_links_menu].links -%}
             <li><a class="ef-footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
           {%- endfor -%}
-        {%- else -%}
-          <li><a class="ef-footer__link" href="/pages/contact">Contact Us</a></li>
-          <li><a class="ef-footer__link" href="/account">Track Your Order</a></li>
-          <li><a class="ef-footer__link" href="/pages/faq">Frequently Asked Questions</a></li>
-          <li><a class="ef-footer__link" href="/policies/shipping-policy">Shipping Policy</a></li>
-          <li><a class="ef-footer__link" href="/policies/refund-policy">Refund and Return Policy</a></li>
-          <li><a class="ef-footer__link" href="/policies/refund-policy">Cancellation Policy</a></li>
         {%- endif -%}
       </ul>
     </div>
@@ -35,29 +53,23 @@
           {%- for link in linklists[section.settings.legal_links_menu].links -%}
             <li><a class="ef-footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
           {%- endfor -%}
-        {%- else -%}
-          <li><a class="ef-footer__link" href="/pages/about">About ELANVI</a></li>
-          <li><a class="ef-footer__link" href="/policies/privacy-policy">Privacy Policy</a></li>
-          <li><a class="ef-footer__link" href="/policies/terms-of-service">Terms &amp; Conditions</a></li>
-          <li><a class="ef-footer__link" href="/pages/grievance-redressal">Grievance Redressal</a></li>
-          <li><a class="ef-footer__link" href="/pages/company">FMT INFOTECH PVT LTD</a></li>
         {%- endif -%}
       </ul>
     </div>
   </div>
 
   <div class="ef-footer__bar">
-    <p>ELANVI is a trademarked brand operated by FMT INFOTECH PVT LTD.</p>
-    <p>&copy; {{ 'now' | date: '%Y' }} FMT INFOTECH PVT LTD. All rights reserved.</p>
+    {%- if section.settings.trademark_text != blank -%}
+      <p>{{ section.settings.trademark_text }}</p>
+    {%- endif -%}
+    {%- if section.settings.copyright_text != blank -%}
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text }}</p>
+    {%- endif -%}
   </div>
 </footer>
 
 {% stylesheet %}
 .ef-footer {
-  --ef-bg: #faf8f3;
-  --ef-text: #242424;
-  --ef-heading: #4c5a49;
-  --ef-leaf: #d4ad89;
   background: var(--ef-bg);
   color: var(--ef-text);
   border-top: 0;
@@ -76,13 +88,19 @@
 }
 
 .ef-footer__logo {
-  position: relative;
-  display: inline-block;
-  color: #252525;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 72px;
   margin: 0 0 2px;
-  line-height: 0.82;
-  z-index: 0;
+  text-decoration: none;
+}
+
+.ef-footer__logo-image {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .ef-footer__logo span {
@@ -90,19 +108,7 @@
   font-size: clamp(76px, 7.2vw, 94px);
   font-weight: 400;
   letter-spacing: -5px;
-}
-
-.ef-footer__logo::before {
-  content: "";
-  position: absolute;
-  width: 28px;
-  height: 38px;
-  left: 69%;
-  top: -20px;
-  background: var(--ef-leaf);
-  border-radius: 100% 0 100% 0;
-  transform: rotate(18deg);
-  z-index: 2;
+  color: #252525;
 }
 
 .ef-footer__tagline {
@@ -139,7 +145,7 @@
 }
 
 .ef-footer__link {
-  color: #242424;
+  color: var(--ef-text);
   font-size: 16px;
   line-height: 1.3;
   text-decoration: none;
@@ -148,7 +154,7 @@
 
 .ef-footer__link:hover,
 .ef-footer__link:focus-visible {
-  color: #a87840;
+  color: var(--ef-link-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -156,7 +162,7 @@
 .ef-footer__bar {
   max-width: 1112px;
   margin: 0 auto;
-  border-top: 1px solid #b9b9b9;
+  border-top: 1px solid var(--ef-border);
   padding: 22px 24px 30px;
   text-align: center;
   color: #555555;
@@ -202,10 +208,8 @@
     font-size: 68px;
   }
 
-  .ef-footer__logo::before {
-    width: 22px;
-    height: 31px;
-    top: -16px;
+  .ef-footer__logo-image {
+    width: 180px;
   }
 
   .ef-footer__heading {
@@ -229,6 +233,40 @@
   "settings": [
     {
       "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#faf8f3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#242424"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#4c5a49"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bottom divider",
+      "default": "#b9b9b9"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link hover",
+      "default": "#a87840"
+    },
+    {
+      "type": "header",
       "content": "Brand"
     },
     {
@@ -236,6 +274,12 @@
       "id": "brand_description",
       "label": "Brand tagline",
       "default": "Makeup & Cosmetics for Women 30+"
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Main brand line",
+      "default": "Made for Skin That Has Lived"
     },
     {
       "type": "header",
@@ -266,6 +310,22 @@
       "type": "link_list",
       "id": "legal_links_menu",
       "label": "Legal & Company menu"
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "textarea",
+      "id": "trademark_text",
+      "label": "Trademark text",
+      "default": "ELANVI is a trademarked brand operated by FMT INFOTECH PVT LTD."
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright company",
+      "default": "FMT INFOTECH PVT LTD. All rights reserved."
     }
   ],
   "presets": [
