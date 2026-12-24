@@ -118,7 +118,7 @@
         "ing-1": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/Niacinamide_B3_Skincare_Glow.png",
+            "image": "shopify://shop_images/NiacinamideGlow.png",
             "name": "Niacinamide",
             "description": "Helps improve the appearance of uneven skin tone and supports a more refined-looking complexion."
           }
