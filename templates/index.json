@@ -118,29 +118,30 @@
         "ing-1": {
           "type": "ingredient",
           "settings": {
-            "name": "Gotu Kola",
-            "description": "Supports skin firmness and helps improve elasticity."
+            "image": "shopify://shop_images/Niacinamide_B3_Skincare_Glow.png",
+            "name": "Niacinamide",
+            "description": "Helps improve the appearance of uneven skin tone and supports a more refined-looking complexion."
           }
         },
         "ing-2": {
           "type": "ingredient",
           "settings": {
-            "name": "Bakuchiol",
-            "description": "Gentle retinol-like active that smooths and refines."
+            "name": "Panthenol",
+            "description": "Helps moisturise and soothe the skin for a comfortable feel."
           }
         },
         "ing-3": {
           "type": "ingredient",
           "settings": {
-            "name": "Niacinamide",
-            "description": "Helps even tone and brighten skin appearance."
+            "name": "Glycerin",
+            "description": "Attracts moisture to help keep skin soft and hydrated."
           }
         },
         "ing-4": {
           "type": "ingredient",
           "settings": {
-            "name": "Saffron",
-            "description": "Adds radiance and a luxurious Ayurvedic touch."
+            "name": "Vitamin E",
+            "description": "An antioxidant that helps protect the skin from oxidative stress."
           }
         }
       },
