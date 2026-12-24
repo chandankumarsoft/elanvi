@@ -14,7 +14,21 @@
     "footer_m9NzUG": {
       "type": "footer",
       "name": "Elanvi Footer",
-      "settings": {}
+      "settings": {
+        "background_color": "#faf8f3",
+        "text_color": "#242424",
+        "heading_color": "#4c5a49",
+        "border_color": "#b9b9b9",
+        "link_hover_color": "#a87840",
+        "brand_description": "Makeup & Cosmetics for Women 30+",
+        "brand_tagline": "Made for Skin That Has Lived",
+        "support_links_heading": "Customer Care",
+        "support_links_menu": "footer",
+        "legal_links_heading": "Legal & Company",
+        "legal_links_menu": "customer-account-main-menu",
+        "trademark_text": "ELANVI is a trademarked brand operated by FMT INFOTECH PVT LTD.",
+        "copyright_text": "FMT INFOTECH PVT LTD. All rights reserved."
+      }
     }
   },
   "order": [
