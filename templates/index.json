@@ -57,7 +57,7 @@
         "bundle-3"
       ],
       "settings": {
-        "hero_image": "shopify://shop_images/elanviskintintcopy.jpg",
+        "hero_image": "shopify://shop_images/product_image13.jpg",
         "eyebrow": "Ayurveda + Science for 30+ Skin",
         "heading": "Lift & Firm\nNeck & Jawline\nCream",
         "subheading": "Age-smart skincare designed to support smoother, firmer, more elegant-looking skin.",
@@ -118,7 +118,6 @@
         "ing-1": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/kotu.png",
             "name": "Gotu Kola",
             "description": "Supports skin firmness and helps improve elasticity."
           }
@@ -126,7 +125,6 @@
         "ing-2": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/bakichiol.png",
             "name": "Bakuchiol",
             "description": "Gentle retinol-like active that smooths and refines."
           }
@@ -134,7 +132,6 @@
         "ing-3": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/niacimeda.png",
             "name": "Niacinamide",
             "description": "Helps even tone and brighten skin appearance."
           }
@@ -142,7 +139,6 @@
         "ing-4": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/saffron.png",
             "name": "Saffron",
             "description": "Adds radiance and a luxurious Ayurvedic touch."
           }
@@ -260,8 +256,6 @@
         "test-2"
       ],
       "settings": {
-        "result_image_1": "shopify://shop_images/face1.png",
-        "result_image_2": "shopify://shop_images/face2.png",
         "rating_text": "⭐ 4.8 from 1200+ reviews",
         "rating_sub": "Clinically inspired efficacy"
       }
