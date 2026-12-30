@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "contact_main": {
@@ -6,11 +15,17 @@
         "eyebrow": "We are here for you",
         "heading": "Get in Touch",
         "subheading": "We love hearing from you. Whether it is a question about your order, a skincare concern, or just a hello — our care team is always ready.",
-        "email": "hello@elanvi.in",
-        "phone": "+91 98765 43210",
-        "whatsapp": "919876543210",
-        "address": "12, Wellness Tower, Koramangala, Bengaluru – 560 034, India",
-        "hours": "Mon – Sat: 9:00 AM – 6:00 PM IST",
+        "email": "inquiry@elanvi.in",
+        "phone": "+91 7003051732",
+        "whatsapp": "917003051732",
+        "brand_name": "ELANVI",
+        "legal_company_name": "FMT INFOTECH PVT LTD",
+        "address": "241/5 Diamond Harbour Road",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "country": "India",
+        "pincode": "700034",
+        "hours": "",
         "form_heading": "How can we help you today?",
         "form_body": "Fill in the form and a dedicated member of our skincare care team will respond within 24 hours. For urgent queries, WhatsApp or call us directly.",
         "check_1": "Skincare advice & product recommendations",
